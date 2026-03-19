@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Website Replica</title>
+    <!-- Tailwind CSS via CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#b58ccb',
+                        'primary-hover': '#a687bc',
+                        'input-border': '#bf96d5',
+                        background: '#f5f5f5',
+                        'text-dark': '#000000',
+                        'text-light': '#fafafa'
+                    },
+                    fontFamily: {
+                        sans: ['Verdana', 'Geneva', 'Tahoma', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'input-focus': '0px 0px 2px 2px rgb(230, 230, 230)',
+                        'card': '0px 0px 2px 2px rgb(220, 220, 220)',
+                        'btn-hover': '0px 0px 2px 2px rgb(200, 200, 203)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Geometric overlay for background pattern based on subagent analysis */
+        .bg-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1516979187457-637abb4f9353?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80'); /* Books pattern placeholder */
+            background-size: cover;
+            background-position: center;
+            opacity: 0.55;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-background font-sans text-[15px] text-text-dark min-h-screen flex justify-center items-center relative m-0">
+
+    <!-- Background Pattern -->
+    <div class="bg-pattern pointer-events-none"></div>
+
+    <!-- Login Card Container -->
+    <!-- Centered, 90% width, max 640px width, flex row, rounded, standard card shadow -->
+    <div class="z-10 bg-white w-[90%] max-w-[640px] flex flex-row rounded-[5px] shadow-card">
+        
+        <!-- Left Column: Image Area hidden on smaller screens, 40% width, fixed 410px height -->
+        <div class="hidden sm:block w-[40%] max-w-[275px] h-[410px] relative rounded-l-[5px] overflow-hidden">
+            <!-- Library Image placeholder with 0.9 opacity matching original -->
+            <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                 alt="Library Placeholder" class="absolute inset-0 w-full h-full object-cover opacity-90" />
+        </div>
+
+        <!-- Right Column: Login Form 60% width, matching padding -->
+        <div class="w-full sm:w-[60%] flex flex-col justify-center px-[40px] py-[40px] sm:py-0 h-auto sm:h-[410px] rounded-[5px] sm:rounded-l-none">
+            
+            <!-- Avatar Placeholder (Circular) -->
+            <img src="https://i.pravatar.cc/150?img=11" alt="Avatar Placeholder" class="w-[76px] h-[76px] rounded-[42px] object-cover mx-auto my-[20px] shadow-sm"/>
+
+            <form id="loginForm" class="flex flex-col w-full">
+                <!-- College/Unit Select Group -->
+                <div class="pb-[15px] flex flex-col w-full">
+                    <label class="font-medium mb-1">College / Unit</label>
+                    <select class="w-full h-[30px] border border-input-border rounded-[4px] px-2 text-sm outline-none focus:shadow-input-focus transition-shadow duration-200 bg-white">
+                        <option value="">Thakur Shyamnarayan Engineering College</option>
+                    </select>
+                </div>
+
+                <!-- User Name Group -->
+                <div class="pb-[15px] flex flex-col w-full">
+                    <label class="font-medium mb-1">User Name</label>
+                    <input id="usernameInput" type="text" placeholder="Priyanshu Patel" class="w-full h-[30px] border border-input-border rounded-[4px] px-2 text-sm outline-none focus:shadow-input-focus transition-shadow duration-200" required />
+                </div>
+
+                <!-- Password Group -->
+                <div class="pb-[15px] flex flex-col w-full">
+                    <label class="font-medium mb-1">Password</label>
+                    <input id="passwordInput" type="password" placeholder="••••••••" class="w-full h-[30px] border border-input-border rounded-[4px] px-2 text-sm outline-none focus:shadow-input-focus transition-shadow duration-200" required />
+                    <p id="errorMsg" class="text-red-500 text-xs hidden mt-1">Invalid username or password.</p>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-[5px] flex justify-center w-full pb-[15px] sm:pb-0">
+                    <button type="submit" class="w-full h-[30px] bg-primary hover:bg-primary-hover text-text-light uppercase text-[14px] font-medium rounded-[4px] shadow-sm hover:shadow-btn-hover transition-all duration-200 cursor-pointer">
+                        Login
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('usernameInput').value;
+            const password = document.getElementById('passwordInput').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            // Hardcoded valid user:
+            if (username === 'Priyanshu Patel' && password === 'password') {
+                sessionStorage.setItem('isLoggedIn', 'true');
+                window.location.href = 'dashboard.html';
+            } else {
+                errorMsg.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
